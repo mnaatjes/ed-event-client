@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from enum import StrEnum
 
-from .exceptions import DomainValidationError
+from ed_event_client.core.domain.exceptions import DomainValidationError
 
 
 class HealthStatus(StrEnum):

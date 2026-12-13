@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-from ..adapters.driven.system_probe import OsSystemProbeAdapter
-from ..adapters.driving.cli_health import CliHealthAdapter
-from ..core.ports.driven.probe_port import SystemProbePort
-from ..core.ports.driving.health_port import GetHealthPort
-from ..core.use_cases.check_health import CheckHealthUseCase
+from ed_event_client.adapters.driven.system_probe import OsSystemProbeAdapter
+from ed_event_client.adapters.driving.cli_health import CliHealthAdapter
+from ed_event_client.core.ports.driven.probe_port import SystemProbePort
+from ed_event_client.core.ports.driving.health_port import GetHealthPort
+from ed_event_client.core.use_cases.check_health import CheckHealthUseCase
 
 
 class Container:

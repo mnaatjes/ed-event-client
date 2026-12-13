@@ -1,5 +1,5 @@
 """Composition root and dependency injection wiring."""
 
-from .container import Container
+from ed_event_client.bootstrap.container import Container
 
 __all__ = ["Container"]
