@@ -16,3 +16,4 @@ All Architectural Decision Records (ADRs) follow the **MADR 3.0** format and are
 | ID | Title | Status | Date | Supersedes |
 | :--- | :--- | :--- | :--- | :--- |
 | [ADR-0001](0001_copier_hexagonal_template_inheritance_on_initialized_repo.md) | Inheriting `python-hexagonal-template` via Copier on an Already-Initialized Repository | `accepted` | 2026-12-13 | — |
+| [ADR-0002](0002_async_event_bus_invariants_and_ci_enforcement.md) | Asynchronous Content-Based Event Bus Invariants, Automated Pytest Governance, and CI Enforcement | `accepted` | 2026-12-13 | — |
