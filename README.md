@@ -4,7 +4,7 @@ Asynchronous, typed, content-based Publish-Subscribe (Pub/Sub) event client for 
 
 ## Status
 
-**Version:** `v0.0.0` (Phase A Pure Event Bus Core + Phase B `ed-client-core` `v0.1.0` / `ed-models` `v0.2.1` integration complete; 59/59 automated tests passing).
+**Version:** `v0.1.0` (Phase A Pure Event Bus Core + Phase B `ed-client-core` `v0.1.0` / `ed-models` `v0.2.1` integration complete; 59/59 automated tests passing).
 
 ## Quickstart
 
