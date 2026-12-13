@@ -1,0 +1,12 @@
+# Changes here will be overwritten by Copier
+_commit: v0.1.6
+_src_path: https://github.com/mnaatjes/python-hexagonal-template.git
+author_email: mnaatjes@users.noreply.github.com
+author_name: Michael Naatjes
+include_architecture_governance: false
+package_name: ed_event_client
+project_description: Asynchronous, typed, content-based Pub/Sub event client for the
+    Elite Dangerous telemetry ecosystem
+project_name: ED Event Client
+project_slug: ed-event-client
+python_version: '3.13'

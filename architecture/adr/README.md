@@ -15,4 +15,4 @@ All Architectural Decision Records (ADRs) follow the **MADR 3.0** format and are
 
 | ID | Title | Status | Date | Supersedes |
 | :--- | :--- | :--- | :--- | :--- |
-| *(None yet)* | *Awaiting consensus on [RFC-0001](../rfcs/0001_hexagonal_content_based_async_event_bus_architecture.md)* | — | — | — |
+| [ADR-0001](0001_copier_hexagonal_template_inheritance_on_initialized_repo.md) | Inheriting `python-hexagonal-template` via Copier on an Already-Initialized Repository | `accepted` | 2026-12-13 | — |
