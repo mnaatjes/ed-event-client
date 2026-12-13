@@ -30,8 +30,8 @@ jobs:
       - name: Verify Async Safety & Absolute Import Lint Rules (RUF006, ASYNC, TID252)
         run: uv run ruff check --select RUF,ASYNC,TID252 src/ tests/
 
-      - name: Run Event Bus Invariants & Offline Unit Tests
-        run: uv run pytest tests/architecture/test_event_bus_invariants.py tests/unit/
+      - name: Run Event Bus Invariants, 1:1 ed-models Checks & Offline Unit Tests
+        run: uv run pytest tests/architecture/test_event_bus_invariants.py tests/architecture/test_ed_models_subscribability.py tests/unit/
 
       - name: Build Wheel and Verify PEP 561 py.typed Marker
         run: |
