@@ -22,7 +22,7 @@ def get_bin(cmd_name: str) -> str:
 CHECKS = [
     ("Pre-commit hooks", [get_bin("pre-commit"), "run", "--all-files"]),
     ("Import linter boundary contracts", [get_bin("lint-imports")]),
-    ("Static type verification", [get_bin("mypy"), "src/"]),
+    ("Static type verification", [get_bin("mypy"), "src/", "tests/"]),
     ("Unit and architectural compliance tests", [get_bin("pytest"), "tests/"]),
 ]
 

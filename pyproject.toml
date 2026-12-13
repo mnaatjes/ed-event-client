@@ -12,23 +12,39 @@ build-backend = "hatchling.build"
 
 [project.optional-dependencies]
 dev = [
-# Boundary Linters & Architectural Compliance
-"import-linter>=2.1",
-"pytest-archon>=0.0.6",
-# Quality Gates & Testing
-"pytest>=8.0.0",
-"pytest-cov>=5.0.0",
-"ruff>=0.7.3",
-"mypy>=1.13.0",
-"pre-commit>=4.0.0",
+    # Boundary Linters & Architectural Compliance
+    "import-linter>=2.1",
+    "pytest-archon>=0.0.6",
+    # Quality Gates & Testing
+    "bump-my-version>=1.8.1",
+    "mypy>=1.13.0",
+    "pre-commit>=4.0.0",
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.24.0",
+    "pytest-cov>=5.0.0",
+    "ruff>=0.7.3",
 ]
 
 [tool.ruff]
 line-length = 100
-target-version = "py312"
+target-version = "py313"
 
 [tool.ruff.lint]
-select = ["E", "F", "W", "I", "B", "UP"]
+select = ["E", "F", "W", "I", "B", "UP", "RUF", "ASYNC"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+implicit_reexport = false
+warn_unreachable = true
+disallow_any_generics = true
+mypy_path = "src"
+
+[[tool.mypy.overrides]]
+module = ["pytest_archon", "pytest_archon.*"]
+ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+asyncio_mode = "strict"
+asyncio_default_fixture_loop_scope = "function"

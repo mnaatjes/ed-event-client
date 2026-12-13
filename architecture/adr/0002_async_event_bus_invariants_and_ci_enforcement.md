@@ -1,7 +1,7 @@
 ---
 title: "ADR-0002: Asynchronous Content-Based Event Bus Invariants, Automated Pytest Governance, and CI Enforcement"
 adr_id: "ADR-0002"
-status: "draft"
+status: "accepted"
 authors: ["@mnaatjes"]
 tags: ["architecture", "adr", "madr", "event-bus", "async", "ci-cd", "pytest", "ruff", "mypy", "ed-event-client"]
 created_at: "2026-12-13"
