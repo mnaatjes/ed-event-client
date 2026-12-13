@@ -62,17 +62,18 @@ Implementing the core engine independently of external schemas proves Hexagonal 
 
 ### Key Architectural Invariants Adopted
 
-1. **Pure Domain Split:** `core/domain/subscription.py` (specs, validators, `SubscriptionHandle`) and `core/domain/deduplicator.py` (`BoundedDeduplicator`) contain zero `ports` or `use_cases` imports.
+1. **Pure Domain Split & Exception Hierarchy:** `core/domain/exceptions.py` defines `EventBusError`, `EventBusClosedError`, and `InvalidSubscriptionError(EventBusError, TypeError)`. `core/domain/subscription.py` and `core/domain/deduplicator.py` contain zero `ports` or `use_cases` imports.
 2. **Driving Port Contract:** `core/ports/driving/event_bus_port.py` defines `EventBusPort(DrivingPort)` exposing `on`, `subscribe`, `wait_for`, `publish`, `drain`, and `close`.
-3. **Fail-Fast Registration:** Non-async callbacks and `async def` predicates raise `TypeError` immediately at registration.
-4. **Snapshot Fan-Out & Strong Task Set:** `AsyncEventBus.publish()` snapshots subscriber/waiter collections into tuples before iteration and tracks every spawned `asyncio.Task` in `self._background_tasks` with `add_done_callback(self._background_tasks.discard)`.
-5. **Guaranteed Waiter Cleanup:** `AsyncEventBus.wait_for()` wraps `asyncio.wait_for(future, timeout=timeout)` in `try ... finally` to guarantee waiter eviction on resolution, `TimeoutError`, and `asyncio.CancelledError`.
+3. **Fail-Fast Registration & Closed-Bus Guard:** Invalid registrations raise `InvalidSubscriptionError` (subclass of `TypeError`); calling `subscribe()`, `wait_for()`, or `publish()` after `close()` raises `EventBusClosedError`.
+4. **Snapshot Fan-Out, Strong Task Set & Resource Bounds:** `AsyncEventBus.publish()` snapshots subscriber/waiter collections into tuples before iteration, enforces `max_concurrent_tasks` (default `1_024`, shedding excess tasks with `WARNING`), tracks every spawned `asyncio.Task` in `self._background_tasks`, and applies optional `callback_timeout` inside `_run_isolated()` to cancel stuck callbacks.
+5. **Guaranteed Waiter Cleanup & Structured Library Logging:** `wait_for()` evicts waiters in `finally:`; `drain(timeout=...)` force-cancels stragglers on expiry; logging strictly obeys `NullHandler` (`DEBUG` lifecycle, `WARNING` timeouts/shedding/drain expiry, `ERROR` isolated callback/predicate exceptions, zero per-event `INFO` spam).
 
 ### Consequences
 
 #### Positive Consequences
 - **100% Schema-Independent Core:** Phase B (`ed-client-core` + `ed-models` integration) plugs into `EventBusPort` without modifying `AsyncEventBus`.
-- **Deterministic Offline Verification:** All 3 patterns and all concurrency/fault risks (`RISK-01`–`RISK-07`) are provable in milliseconds with synthetic dataclasses under the offline socket guard.
+- **Bounded Resource Safety:** Stuck callbacks (`callback_timeout`) and slow consumers under burst load (`max_concurrent_tasks`) cannot silently exhaust event-loop tasks or RAM.
+- **Deterministic Offline Verification:** All 3 patterns, failure modes, logging levels, and concurrency risks (`RISK-01`–`RISK-10`) are provable in milliseconds with synthetic dataclasses under the offline socket guard.
 
 #### Negative Consequences
 - **Linear Dispatch Scan:** `isinstance` matching iterates over registered subscribers per `publish()` call (`O(S)`). For an in-process client library with tens to hundreds of subscribers, this is negligible (microseconds) and far simpler than maintaining an MRO-invalidating type cache.
@@ -81,8 +82,8 @@ Implementing the core engine independently of external schemas proves Hexagonal 
 
 ## 5. Validation & Touchpoints (Upon Approval)
 
-1. `src/ed_event_client/core/domain/exceptions.py` — Add `EventBusError` base exception if needed.
+1. `src/ed_event_client/core/domain/exceptions.py` — Add `EventBusError`, `EventBusClosedError`, and `InvalidSubscriptionError(EventBusError, TypeError)`.
 2. `src/ed_event_client/core/domain/subscription.py` — Implement `SubscriberSpec`, `WaiterSpec`, `SubscriptionHandle`, and `validate_registration`.
 3. `src/ed_event_client/core/domain/deduplicator.py` — Implement `BoundedDeduplicator`.
 4. `src/ed_event_client/core/ports/driving/event_bus_port.py` — Implement `EventBusPort(DrivingPort)`.
-5. `src/ed_event_client/core/use_cases/event_bus.py` — Implement `AsyncEventBus` + offline unit test suite under `tests/unit/`.
+5. `src/ed_event_client/core/use_cases/event_bus.py` — Implement `AsyncEventBus` (with `callback_timeout`, `max_concurrent_tasks`, closed-bus guard, structured logging) + offline unit test suite under `tests/unit/`.

@@ -164,10 +164,12 @@ sequenceDiagram
 
 ---
 
-## 6. Three Safety Nets Protecting All Three Patterns
+## 6. Five Safety Nets Protecting All Three Patterns
 
-No matter which pattern **Your App** uses, **The Event Bus** enforces three internal safety nets automatically:
+No matter which pattern **Your App** uses, **The Event Bus** enforces five internal safety nets automatically:
 
 1. **Strong-Reference Task Tracking (`RISK-01`):** Whenever **The Event Bus** schedules **Your Callback** with `asyncio.create_task()`, it stores the `Task` inside an internal `set` until the task finishes. This stops Python's garbage collector from silently killing in-flight Callbacks mid-execution.
-2. **Fault Isolation (`RISK-03`):** If **Your Callback** (or a `predicate`) raises an unhandled exception, **The Event Bus** catches and logs it. The broken Callback never crashes **The Event Bus** and never stops other healthy Callbacks from receiving the same Event.
-3. **Bounded Idempotent Deduplication (`RISK-05`):** When an Event is published with a deduplication key (such as an event ID or timestamp hash), **The Event Bus** checks a fixed-size memory window (LRU cache). If that key was already dispatched recently, **The Event Bus** drops the duplicate silently—and because the window has a strict maximum size, memory usage stays flat forever.
+2. **Fault Isolation (`RISK-03`):** If **Your Callback** (or a `predicate`) raises an unhandled exception, **The Event Bus** catches and logs it at `ERROR`. The broken Callback never crashes **The Event Bus** and never stops other healthy Callbacks from receiving the same Event.
+3. **Stuck-Callback Timeout & Concurrency Cap:** **The Event Bus** supports an optional `callback_timeout` to cancel hung Callbacks and enforces a hard `max_concurrent_tasks` ceiling (default `1,024`). If either limit is hit, **The Event Bus** logs a `WARNING` and reclaims resources instead of exhausting RAM.
+4. **Bounded Idempotent Deduplication (`RISK-05`):** When an Event is published with a deduplication key, **The Event Bus** checks a fixed-size memory window (LRU cache). Duplicates are dropped silently, and memory stays flat forever.
+5. **Silent-by-Default Library Logging (`RISK-10`):** **The Event Bus** attaches only `logging.NullHandler()`. **Your App** stays in full control of log formatting and verbosity (`DEBUG` for lifecycle/dispatch, `WARNING` for timeouts/shedding, `ERROR` for isolated crashes).
