@@ -8,9 +8,9 @@ import uuid
 from collections.abc import Callable
 from typing import Any
 
-from ..domain.deduplicator import BoundedDeduplicator
-from ..domain.exceptions import DomainValidationError, EventBusClosedError
-from ..domain.subscription import (
+from ed_event_client.core.domain.deduplicator import BoundedDeduplicator
+from ed_event_client.core.domain.exceptions import DomainValidationError, EventBusClosedError
+from ed_event_client.core.domain.subscription import (
     EventCallback,
     EventPredicate,
     SubscriberSpec,
@@ -19,7 +19,7 @@ from ..domain.subscription import (
     WaiterSpec,
     validate_registration,
 )
-from ..ports.driving.event_bus_port import EventBusPort
+from ed_event_client.core.ports.driving.event_bus_port import EventBusPort
 
 logger = logging.getLogger(__name__)
 

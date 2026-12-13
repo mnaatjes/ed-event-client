@@ -9,7 +9,10 @@ from dataclasses import dataclass, field
 from types import TracebackType
 from typing import Any, TypeVar
 
-from .exceptions import DomainValidationError, InvalidSubscriptionError
+from ed_event_client.core.domain.exceptions import (
+    DomainValidationError,
+    InvalidSubscriptionError,
+)
 
 T = TypeVar("T")
 EventCallback = Callable[[T], Awaitable[None]]

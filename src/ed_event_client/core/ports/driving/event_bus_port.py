@@ -4,14 +4,14 @@ from __future__ import annotations
 
 from typing import Protocol, runtime_checkable
 
-from ...domain.subscription import (
+from ed_event_client.core.domain.subscription import (
     EventCallback,
     EventDecorator,
     EventPredicate,
     SubscriptionHandle,
     T,
 )
-from ..base import DrivingPort
+from ed_event_client.core.ports.base import DrivingPort
 
 
 @runtime_checkable

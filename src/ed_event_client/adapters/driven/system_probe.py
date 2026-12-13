@@ -6,7 +6,7 @@ import os
 import platform
 import sys
 
-from ...core.ports.driven.probe_port import SystemProbePort
+from ed_event_client.core.ports.driven.probe_port import SystemProbePort
 
 
 class OsSystemProbeAdapter(SystemProbePort):

@@ -30,7 +30,10 @@ line-length = 100
 target-version = "py313"
 
 [tool.ruff.lint]
-select = ["E", "F", "W", "I", "B", "UP", "RUF", "ASYNC"]
+select = ["E", "F", "W", "I", "B", "UP", "RUF", "ASYNC", "TID252"]
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all"
 
 [tool.mypy]
 python_version = "3.13"

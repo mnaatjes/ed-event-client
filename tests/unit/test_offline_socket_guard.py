@@ -6,7 +6,7 @@ import socket
 
 import pytest
 
-from .conftest import NetworkAccessBlockedError
+from tests.unit.conftest import NetworkAccessBlockedError
 
 
 def test_offline_socket_guard_blocks_live_connections() -> None:

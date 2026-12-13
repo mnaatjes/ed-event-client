@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from typing import Any
 
-from ...core.ports.driving.health_port import GetHealthPort
+from ed_event_client.core.ports.driving.health_port import GetHealthPort
 
 
 class CliHealthAdapter:

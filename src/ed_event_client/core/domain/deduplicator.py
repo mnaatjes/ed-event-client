@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections import OrderedDict
 from dataclasses import dataclass, field
 
-from .exceptions import DomainValidationError
+from ed_event_client.core.domain.exceptions import DomainValidationError
 
 
 @dataclass
