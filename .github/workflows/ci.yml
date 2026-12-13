@@ -29,17 +29,3 @@ jobs:
 
       - name: Run Deterministic Verification Runner
         run: uv run python scripts/verify.py
-
-      - name: Build Wheel and Verify PEP 561 py.typed Marker
-        run: |
-          uv build --wheel
-          uv run python -c "
-          import glob, zipfile
-          wheels = glob.glob('dist/*.whl')
-          assert len(wheels) == 1, f'Expected 1 wheel, found {wheels}'
-          with zipfile.ZipFile(wheels[0]) as zf:
-              names = set(zf.namelist())
-              assert 'ed_event_client/py.typed' in names, f'py.typed missing: {names}'
-              assert 'ed_event_client/__init__.py' in names, f'__init__.py missing: {names}'
-          print('Wheel verified:', wheels[0])
-          "

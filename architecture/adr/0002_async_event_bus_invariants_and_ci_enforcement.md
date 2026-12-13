@@ -81,8 +81,9 @@ We must extend `pyproject.toml`, `scripts/verify.py`, `tests/architecture/`, `te
    - Add `asyncio_mode = "strict"` and `asyncio_default_fixture_loop_scope = "function"` to `[tool.pytest.ini_options]`.
 2. **`scripts/verify.py`:**
    - Expand MyPy gate from `mypy src/` to `mypy src/ tests/` so caller generic signatures in tests are strictly type-checked.
-3. **`.github/workflows/ci.yml`:**
-   - Add post-verification `uv build --wheel` + `zipfile` check asserting `ed_event_client/py.typed` and `ed_event_client/__init__.py` exist in `dist/*.whl`.
+3. **`.github/workflows/event-bus-ci.yml` (Dedicated Event Bus CI Workflow):**
+   - Create a separate GitHub Actions workflow (`Event Bus Governance & Behavioral CI`) so non-hexagonal checks appear as an independent PR status check alongside the Copier-managed `Downstream Hexagonal Boundary & Quality CI` workflow (`.github/workflows/ci.yml`), leaving `ci.yml` untouched for future `copier update` merges.
+   - Execute Ruff async safety checks (`--select RUF,ASYNC`), Event Bus invariant & offline unit tests (`pytest tests/architecture/test_event_bus_invariants.py tests/unit/`), and `uv build --wheel` + `zipfile` verification asserting `ed_event_client/py.typed` and `ed_event_client/__init__.py` exist in `dist/*.whl`.
 4. **`tests/unit/conftest.py`:**
    - Add autouse socket-blocking fixture guaranteeing all unit tests execute 100% offline.
 
@@ -92,7 +93,8 @@ We must extend `pyproject.toml`, `scripts/verify.py`, `tests/architecture/`, `te
 
 #### Positive Consequences
 - **Critical Async Bugs Blocked at Lint Time:** Ruff `RUF006` and `ASYNC` mechanically prevent `RISK-01` and `RISK-02` before code even reaches pytest.
-- **Zero Conflict with Copier Template:** All new architecture checks live in `tests/architecture/test_event_bus_invariants.py`, leaving `test_boundaries.py` untouched for future `copier update`.
+- **Zero Conflict with Copier Template:** All new architecture checks live in `tests/architecture/test_event_bus_invariants.py` and `.github/workflows/event-bus-ci.yml`, leaving `test_boundaries.py` and `.github/workflows/ci.yml` untouched for future `copier update`.
+- **Clear PR Check Separation:** GitHub PR checks surface Event Bus governance and behavioral verification as a distinct status row separate from Hexagonal boundary enforcement.
 
 #### Negative Consequences
 - **Stricter Test Typing:** Running `mypy --strict` on `tests/` requires explicit return/parameter annotations on all test functions and fixtures.
@@ -105,4 +107,4 @@ We must extend `pyproject.toml`, `scripts/verify.py`, `tests/architecture/`, `te
 2. `src/ed_event_client/py.typed` & `src/ed_event_client/__init__.py` — Add PEP 561 marker, `logging.NullHandler()`, and sorted `__all__`.
 3. `tests/architecture/test_event_bus_invariants.py` — Automate `RISK-08`, `RISK-10`, `py.typed`, and Top-Level Facade checks.
 4. `tests/unit/conftest.py` — Autouse offline socket-blocking guard.
-5. `scripts/verify.py` & `.github/workflows/ci.yml` — Expand MyPy to `src/ tests/` and add CI wheel `py.typed` smoke check.
+5. `scripts/verify.py` & `.github/workflows/event-bus-ci.yml` — Expand local MyPy gate to `src/ tests/` and isolate Event Bus lint, test, and wheel `py.typed` CI checks in a dedicated workflow.

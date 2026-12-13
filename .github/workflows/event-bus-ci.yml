@@ -1,0 +1,48 @@
+name: Event Bus Governance & Behavioral CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  event-bus-checks:
+    name: Verify Event Bus Invariants, Unit Tests & Wheel
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install Astral uv
+        uses: astral-sh/setup-uv@v3
+
+      - name: Synchronize Virtual Environment & Install Package
+        run: |
+          uv sync --all-extras
+          uv pip install -e .
+
+      - name: Verify Async Safety Lint Rules (RUF006 & ASYNC)
+        run: uv run ruff check --select RUF,ASYNC src/ tests/
+
+      - name: Run Event Bus Invariants & Offline Unit Tests
+        run: uv run pytest tests/architecture/test_event_bus_invariants.py tests/unit/
+
+      - name: Build Wheel and Verify PEP 561 py.typed Marker
+        run: |
+          uv build --wheel
+          uv run python -c "
+          import glob, zipfile
+          wheels = glob.glob('dist/*.whl')
+          assert len(wheels) == 1, f'Expected 1 wheel, found {wheels}'
+          with zipfile.ZipFile(wheels[0]) as zf:
+              names = set(zf.namelist())
+              assert 'ed_event_client/py.typed' in names, f'py.typed missing: {names}'
+              assert 'ed_event_client/__init__.py' in names, f'__init__.py missing: {names}'
+          print('Wheel verified:', wheels[0])
+          "
