@@ -3,12 +3,12 @@ title: "ADR-0003: Pure Asynchronous Event Bus Core Engine Design (Phase A)"
 tags: ["architecture", "adr", "madr", "event-bus", "asyncio", "hexagonal", "ed-event-client"]
 created_at: "2026-12-13"
 last_updated_at: "2026-12-13"
-status: "draft"
+status: "accepted"
 ---
 
 # ADR-0003: Pure Asynchronous Event Bus Core Engine Design (Phase A)
 
-- **Status:** `draft`
+- **Status:** `accepted`
 - **Date:** 2026-12-13
 - **Deciders:** Repository Owner (`mnaatjes`), Engineering Architecture Agent
 - **Related Documents:**

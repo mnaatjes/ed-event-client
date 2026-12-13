@@ -13,3 +13,15 @@ class DomainValidationError(DomainError):
 
 class HealthCheckFailedError(DomainError):
     """Raised when an assertive operational health check fails."""
+
+
+class EventBusError(DomainError):
+    """Base exception for all Event Bus domain and lifecycle errors."""
+
+
+class EventBusClosedError(EventBusError, DomainError):
+    """Raised when subscribe, wait_for, or publish is invoked after close()."""
+
+
+class InvalidSubscriptionError(EventBusError, DomainError, TypeError):
+    """Raised when registering an invalid event type, sync callback, or async predicate."""

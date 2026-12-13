@@ -3,7 +3,7 @@ title: "SDD-0001: Pure Asynchronous Content-Based Event Bus Core"
 tags: ["architecture", "design", "sdd", "event-bus", "asyncio", "hexagonal", "ed-event-client"]
 created_at: "2026-12-13"
 last_updated_at: "2026-12-13"
-status: "draft"
+status: "accepted"
 ---
 
 # SDD-0001: Pure Asynchronous Content-Based Event Bus Core
