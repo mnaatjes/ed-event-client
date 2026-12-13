@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import inspect
-from collections.abc import Awaitable, Callable
+from collections.abc import AsyncIterator, Awaitable, Callable
 from dataclasses import dataclass, field
 from types import TracebackType
 from typing import Any, TypeVar
@@ -18,6 +18,7 @@ T = TypeVar("T")
 EventCallback = Callable[[T], Awaitable[None]]
 EventPredicate = Callable[[T], bool]
 EventDecorator = Callable[[EventCallback[T]], EventCallback[T]]
+EventStreamIterator = AsyncIterator[tuple[object, str | None]]
 
 
 def _is_async_callable(obj: object) -> bool:

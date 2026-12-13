@@ -3,7 +3,7 @@ title: "SDD-0002: ed-client-core Integration, Driven Stream Adapter, and EliteEv
 tags: ["architecture", "design", "sdd", "phase-b", "ed-client-core", "ed-models", "hexagonal", "ed-event-client"]
 created_at: "2026-12-13"
 last_updated_at: "2026-12-13"
-status: "draft"
+status: "accepted"
 ---
 
 # SDD-0002: `ed-client-core` Integration, Driven Stream Adapter, and `EliteEventClient` Facade (Phase B)

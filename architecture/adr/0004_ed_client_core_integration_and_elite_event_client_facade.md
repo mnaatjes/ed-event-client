@@ -3,12 +3,12 @@ title: "ADR-0004: ed-client-core Integration, Bounded EventT Facade, and 1:1 ed-
 tags: ["architecture", "adr", "madr", "phase-b", "ed-client-core", "ed-models", "hexagonal", "ed-event-client"]
 created_at: "2026-12-13"
 last_updated_at: "2026-12-13"
-status: "draft"
+status: "accepted"
 ---
 
 # ADR-0004: `ed-client-core` Integration, Bounded `EventT` Facade, and 1:1 `ed-models` Enforcement (Phase B)
 
-- **Status:** `draft`
+- **Status:** `accepted`
 - **Date:** 2026-12-13
 - **Deciders:** Repository Owner (`mnaatjes`), Engineering Architecture Agent
 - **Related Documents:**

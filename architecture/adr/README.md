@@ -18,4 +18,4 @@ All Architectural Decision Records (ADRs) follow the **MADR 3.0** format and are
 | [ADR-0001](0001_copier_hexagonal_template_inheritance_on_initialized_repo.md) | Inheriting `python-hexagonal-template` via Copier on an Already-Initialized Repository | `accepted` | 2026-12-13 | — |
 | [ADR-0002](0002_async_event_bus_invariants_and_ci_enforcement.md) | Asynchronous Content-Based Event Bus Invariants, Automated Pytest Governance, and CI Enforcement | `accepted` | 2026-12-13 | — |
 | [ADR-0003](0003_pure_async_event_bus_core_design.md) | Pure Asynchronous Event Bus Core Engine Design (Phase A) | `accepted` | 2026-12-13 | — |
-| [ADR-0004](0004_ed_client_core_integration_and_elite_event_client_facade.md) | `ed-client-core` Integration, Bounded `EventT` Facade, and 1:1 `ed-models` Enforcement (Phase B) | `draft` | 2026-12-13 | — |
+| [ADR-0004](0004_ed_client_core_integration_and_elite_event_client_facade.md) | `ed-client-core` Integration, Bounded `EventT` Facade, and 1:1 `ed-models` Enforcement (Phase B) | `accepted` | 2026-12-13 | — |
