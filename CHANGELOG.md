@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-14
+
 ### Added
 - Upgraded pinned `ed-client-core` to `v0.1.1` and `ed-transport` to `v0.2.1` (RFC 7807 `ProblemDetailsDTO` + inner game-timestamp historical filtering).
 - Expanded `EliteEventClient` (`TelemetryEvent` union and runtime validator) and top-level `__init__.py` exports to support opt-in `@on`, `subscribe`, and `wait_for` for `StreamConnectedEvent`, `FileDeltaEvent`, and `TelemetryAuditEvent` with zero `JournalEvent` leakage (ADR-0005).
