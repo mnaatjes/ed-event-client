@@ -7,6 +7,7 @@ import logging
 from types import TracebackType
 from typing import TypeVar
 
+from ed_client_core import FileDeltaEvent, StreamConnectedEvent, TelemetryAuditEvent
 from ed_models import JournalEvent, StatusTelemetry
 
 from ed_event_client.core.domain.exceptions import InvalidSubscriptionError
@@ -21,18 +22,25 @@ from ed_event_client.core.ports.driving.event_bus_port import EventBusPort
 
 logger = logging.getLogger(__name__)
 
-type TelemetryEvent = JournalEvent | StatusTelemetry
+type TelemetryEvent = (
+    JournalEvent | StatusTelemetry | StreamConnectedEvent | FileDeltaEvent | TelemetryAuditEvent
+)
 EventT = TypeVar("EventT", bound=TelemetryEvent)
 
 
 def _validate_telemetry_event_type(event_type: object) -> None:
-    """Ensure event_type is a valid ed-models JournalEvent or StatusTelemetry class."""
+    """Ensure event_type is a valid ed-models class or ed-client-core control DTO."""
     if not isinstance(event_type, type) or not issubclass(
         event_type,
-        JournalEvent | StatusTelemetry,
+        JournalEvent
+        | StatusTelemetry
+        | StreamConnectedEvent
+        | FileDeltaEvent
+        | TelemetryAuditEvent,
     ):
         raise InvalidSubscriptionError(
-            "event_type must be JournalEvent, a JournalEvent subclass, or StatusTelemetry; "
+            "event_type must be JournalEvent (or subclass), StatusTelemetry, "
+            "StreamConnectedEvent, FileDeltaEvent, or TelemetryAuditEvent; "
             f"got {event_type!r}"
         )
 
