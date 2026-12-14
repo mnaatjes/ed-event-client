@@ -89,3 +89,19 @@ def test_elite_event_client_rejects_strings_enums_and_non_telemetry_types() -> N
             client.subscribe(bad, noop)  # type: ignore[arg-type]
         with pytest.raises(InvalidSubscriptionError):
             client.on(bad)  # type: ignore[arg-type]
+
+
+def test_control_plane_dtos_are_subscribable_and_distinct_from_journal_event() -> None:
+    """Verify ADR-0005 control DTOs are subscribable and never inherit from JournalEvent."""
+    from ed_event_client import FileDeltaEvent, StreamConnectedEvent, TelemetryAuditEvent
+
+    client = create_event_client()
+
+    async def noop(event: object) -> None:
+        _ = event
+
+    for dto_cls in (StreamConnectedEvent, FileDeltaEvent, TelemetryAuditEvent):
+        assert not issubclass(dto_cls, JournalEvent)
+        handle = client.subscribe(dto_cls, noop)
+        assert handle.is_active
+        handle.unsubscribe()

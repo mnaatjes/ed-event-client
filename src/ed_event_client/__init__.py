@@ -2,7 +2,10 @@
 
 import logging
 
+from ed_client_core import FileDeltaEvent as FileDeltaEvent
 from ed_client_core import StreamConfig as StreamConfig
+from ed_client_core import StreamConnectedEvent as StreamConnectedEvent
+from ed_client_core import TelemetryAuditEvent as TelemetryAuditEvent
 
 from ed_event_client.adapters.driving.elite_event_client import (
     EliteEventClient as EliteEventClient,
@@ -29,9 +32,12 @@ __all__ = [
     "EliteEventClient",
     "EventBusClosedError",
     "EventBusError",
+    "FileDeltaEvent",
     "InvalidSubscriptionError",
     "StreamConfig",
+    "StreamConnectedEvent",
     "SubscriptionHandle",
+    "TelemetryAuditEvent",
     "__version__",
     "create_event_client",
 ]

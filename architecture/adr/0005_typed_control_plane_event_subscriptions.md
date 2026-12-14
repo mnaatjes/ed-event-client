@@ -3,15 +3,15 @@ title: "ADR-0005: Opt-In Typed Control-Plane Subscriptions on EliteEventClient"
 tags: ["architecture", "adr", "madr", "control-plane", "ed-client-core", "ed-event-client"]
 created_at: "2026-12-14"
 last_updated_at: "2026-12-14"
-status: "draft"
+status: "accepted"
 ---
 
 # ADR-0005: Opt-In Typed Control-Plane Subscriptions on `EliteEventClient`
 
-- **Status:** `draft`
+- **Status:** `accepted`
 - **Date:** 2026-12-14
 - **Deciders:** Repository Owner (`mnaatjes`), Engineering Architecture Agent
-- **Target Release:** `v0.2.0` (depends on `ed-client-core v0.2.0`)
+- **Target Release:** `v0.1.1` (depends on `ed-client-core v0.1.1`, `ed-transport v0.2.1`)
 - **Related Documents:**
   - `ed-client-core` ADR-0005 (`0005_control_plane_dtos_and_inner_timestamp_filtering.md`)
   - `architecture/adr/0004_ed_client_core_integration_and_elite_event_client_facade.md`
