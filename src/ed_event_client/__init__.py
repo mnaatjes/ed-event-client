@@ -3,6 +3,7 @@
 import logging
 
 from ed_client_core import FileDeltaEvent as FileDeltaEvent
+from ed_client_core import GameProcessEvent as GameProcessEvent
 from ed_client_core import StreamConfig as StreamConfig
 from ed_client_core import StreamConnectedEvent as StreamConnectedEvent
 from ed_client_core import TelemetryAuditEvent as TelemetryAuditEvent
@@ -33,6 +34,7 @@ __all__ = [
     "EventBusClosedError",
     "EventBusError",
     "FileDeltaEvent",
+    "GameProcessEvent",
     "InvalidSubscriptionError",
     "StreamConfig",
     "StreamConnectedEvent",
