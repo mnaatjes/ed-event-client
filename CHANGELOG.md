@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-17
+
 ### Added
 - Upgraded pinned `ed-client-core` to `v0.2.0` and added `GameProcessEvent` to `EliteEventClient` (`TelemetryEvent` union, runtime subscription validator, and top-level `__init__.py` exports) for typed `@on`, `subscribe`, and `wait_for` handling of host game lifecycle transitions ([ADR 0006](architecture/adr/0006_game_process_event_subscriptions.md), [SDD 0003](architecture/designs/0003_game_process_event_subscription_design.md), `#7`).
 

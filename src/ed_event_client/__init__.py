@@ -27,7 +27,7 @@ from ed_event_client.core.domain.subscription import (
 
 logging.getLogger(__name__).addHandler(logging.NullHandler())
 
-__version__ = "0.1.1"
+__version__ = "0.2.0"
 
 __all__ = [
     "EliteEventClient",
