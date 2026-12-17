@@ -264,8 +264,8 @@ wheels = [
 
 [[package]]
 name = "ed-client-core"
-version = "0.1.1"
-source = { git = "https://github.com/mnaatjes/ed-client-core.git?rev=v0.1.1#b2313336d0b5f52e5b71baf764477c0991f717be" }
+version = "0.2.0"
+source = { git = "https://github.com/mnaatjes/ed-client-core.git?rev=v0.2.0#b875831b9acd746fa16d988f433e5fca3c09fe90" }
 dependencies = [
     { name = "ed-models" },
     { name = "ed-transport" },
@@ -273,7 +273,7 @@ dependencies = [
 
 [[package]]
 name = "ed-event-client"
-version = "0.1.0"
+version = "0.1.1"
 source = { editable = "." }
 dependencies = [
     { name = "ed-client-core" },
@@ -296,7 +296,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "bump-my-version", marker = "extra == 'dev'", specifier = ">=1.8.1" },
-    { name = "ed-client-core", git = "https://github.com/mnaatjes/ed-client-core.git?rev=v0.1.1" },
+    { name = "ed-client-core", git = "https://github.com/mnaatjes/ed-client-core.git?rev=v0.2.0" },
     { name = "ed-models", git = "https://github.com/mnaatjes/ed-models.git?rev=v0.2.1" },
     { name = "import-linter", marker = "extra == 'dev'", specifier = ">=2.1" },
     { name = "mypy", marker = "extra == 'dev'", specifier = ">=1.13.0" },

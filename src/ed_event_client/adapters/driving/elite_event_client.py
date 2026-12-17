@@ -7,7 +7,12 @@ import logging
 from types import TracebackType
 from typing import TypeVar
 
-from ed_client_core import FileDeltaEvent, StreamConnectedEvent, TelemetryAuditEvent
+from ed_client_core import (
+    FileDeltaEvent,
+    GameProcessEvent,
+    StreamConnectedEvent,
+    TelemetryAuditEvent,
+)
 from ed_models import JournalEvent, StatusTelemetry
 
 from ed_event_client.core.domain.exceptions import InvalidSubscriptionError
@@ -23,7 +28,12 @@ from ed_event_client.core.ports.driving.event_bus_port import EventBusPort
 logger = logging.getLogger(__name__)
 
 type TelemetryEvent = (
-    JournalEvent | StatusTelemetry | StreamConnectedEvent | FileDeltaEvent | TelemetryAuditEvent
+    JournalEvent
+    | StatusTelemetry
+    | StreamConnectedEvent
+    | FileDeltaEvent
+    | TelemetryAuditEvent
+    | GameProcessEvent
 )
 EventT = TypeVar("EventT", bound=TelemetryEvent)
 
@@ -36,11 +46,12 @@ def _validate_telemetry_event_type(event_type: object) -> None:
         | StatusTelemetry
         | StreamConnectedEvent
         | FileDeltaEvent
-        | TelemetryAuditEvent,
+        | TelemetryAuditEvent
+        | GameProcessEvent,
     ):
         raise InvalidSubscriptionError(
             "event_type must be JournalEvent (or subclass), StatusTelemetry, "
-            "StreamConnectedEvent, FileDeltaEvent, or TelemetryAuditEvent; "
+            "StreamConnectedEvent, FileDeltaEvent, TelemetryAuditEvent, or GameProcessEvent; "
             f"got {event_type!r}"
         )
 
