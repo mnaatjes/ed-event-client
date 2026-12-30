@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-30
+
+### Added
+- Added `EliteEventClient.aclose()` async close alias (`FAC-03`) and documented it in `docs/reference/public_api.md` (`#8`).
+- Added `tests/architecture/test_facade_invariants.py` (`FAC-01`, `FAC-03`, `FAC-10`, `#8`).
+
+### Changed
+- Bumped `ed-client-core` (`v0.2.1`), `ed-models` (`v0.2.2`), and `ed-transport` (`v0.3.1`) (`#8`).
+
+### Removed
+- Deleted unused `src/ed_event_client/adapters/driving/cli_health.py` stub and `Container.build_cli_health_adapter()` (`FAC-10`, `#8`).
+
 ## [0.2.0] - 2026-12-17
 
 ### Added
