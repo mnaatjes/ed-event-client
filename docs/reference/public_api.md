@@ -67,6 +67,7 @@ Main driving facade managing typed `ed-models` subscriptions (`JournalEvent`, an
 - **`async start() -> None`**: Starts background telemetry ingestion (idempotent).
 - **`async drain(*, timeout: float | None = None) -> None`**: Awaits in-flight callback tasks; cancels stragglers with a `WARNING` log if `timeout` expires.
 - **`async stop(*, drain_timeout: float | None = 5.0) -> None`**: Cancels background ingestion, cancels pending `wait_for` futures, drains/cancels active tasks, and closes the bus (idempotent).
+- **`async aclose(*, drain_timeout: float | None = 5.0) -> None`**: Async context-manager-aligned alias for `stop()`.
 - **`async with client:`**: Calls `await client.start()` on entry and `await client.stop()` on exit.
 
 ---

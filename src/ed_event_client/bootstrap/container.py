@@ -6,7 +6,6 @@ from ed_client_core import RawFrameStreamProtocol, StreamConfig
 
 from ed_event_client.adapters.driven.client_core_stream import ClientCoreStreamAdapter
 from ed_event_client.adapters.driven.system_probe import OsSystemProbeAdapter
-from ed_event_client.adapters.driving.cli_health import CliHealthAdapter
 from ed_event_client.adapters.driving.elite_event_client import EliteEventClient
 from ed_event_client.core.ports.driven.probe_port import SystemProbePort
 from ed_event_client.core.ports.driven.telemetry_stream_port import TelemetryStreamPort
@@ -37,11 +36,6 @@ class Container:
         use_case = CheckHealthUseCase(probe=probe, service_name=self.service_name)
         assert isinstance(use_case, GetHealthPort), "Use case must satisfy GetHealthPort"
         return use_case
-
-    def build_cli_health_adapter(self) -> CliHealthAdapter:
-        """Instantiates driving adapter with injected use case."""
-        use_case = self.build_health_use_case()
-        return CliHealthAdapter(health_service=use_case)
 
     def build_telemetry_stream(
         self,
