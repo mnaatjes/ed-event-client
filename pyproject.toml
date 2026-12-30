@@ -1,6 +1,6 @@
 [project]
 name = "ed-event-client"
-version = "0.3.0"
+version = "0.3.2"
 description = "Asynchronous, typed, content-based Pub/Sub event client for the Elite Dangerous telemetry ecosystem"
 readme = "README.md"
 requires-python = ">=3.13"
@@ -10,7 +10,7 @@ dependencies = [
 ]
 
 [tool.uv.sources]
-ed-client-core = { git = "https://github.com/mnaatjes/ed-client-core.git", tag = "v0.2.1" }
+ed-client-core = { git = "https://github.com/mnaatjes/ed-client-core.git", tag = "v0.2.2" }
 ed-models = { git = "https://github.com/mnaatjes/ed-models.git", tag = "v0.2.3" }
 ed-transport = { git = "https://github.com/mnaatjes/ed-transport.git", tag = "v0.3.1" }
 
@@ -61,7 +61,7 @@ asyncio_mode = "strict"
 asyncio_default_fixture_loop_scope = "function"
 
 [tool.bumpversion]
-current_version = "0.3.0"
+current_version = "0.3.2"
 parse = "(?P<major>\\d+)\\.(?P<minor>\\d+)\\.(?P<patch>\\d+)"
 serialize = ["{major}.{minor}.{patch}"]
 search = "{current_version}"
