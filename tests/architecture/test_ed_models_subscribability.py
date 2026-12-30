@@ -35,8 +35,10 @@ def test_ed_models_and_ed_client_core_versions_match_pyproject_pins() -> None:
     pyproject = tomllib.loads((REPO_ROOT / "pyproject.toml").read_text(encoding="utf-8"))
     sources = pyproject["tool"]["uv"]["sources"]
 
-    expected_core = sources["ed-client-core"]["rev"].lstrip("v")
-    expected_models = sources["ed-models"]["rev"].lstrip("v")
+    core_src = sources["ed-client-core"]
+    models_src = sources["ed-models"]
+    expected_core = (core_src.get("tag") or core_src["rev"]).lstrip("v")
+    expected_models = (models_src.get("tag") or models_src["rev"]).lstrip("v")
 
     installed_core = importlib.metadata.version("ed-client-core")
     installed_models = importlib.metadata.version("ed-models")
