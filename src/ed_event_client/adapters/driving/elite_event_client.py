@@ -145,6 +145,10 @@ class EliteEventClient:
 
         await self._bus.close(drain_timeout=drain_timeout)
 
+    async def aclose(self, *, drain_timeout: float | None = 5.0) -> None:
+        """Idempotent async close alias delegating to stop() (FAC-03)."""
+        await self.stop(drain_timeout=drain_timeout)
+
     async def __aenter__(self) -> EliteEventClient:
         await self.start()
         return self
